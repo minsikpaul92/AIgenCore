@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AIgenCore — AI-Powered App & Game Studio</title>
+    <meta
+      name="description"
+      content="AIgenCore builds AI‑powered apps and games fast, at scale, and cost‑efficiently for companies that want real outcomes."
+    />
+    <meta
+      name="keywords"
+      content="AI, AI-Powered, AI app, AI game, AI app dev, AI game dev, AI solution, ROS, Robot os"
+    />
+    <meta
+      property="og:title"
+      content="AIgenCore — AI-Powered App & Game Studio"
+    />
+    <meta
+      property="og:description"
+      content="We build AI‑powered apps fast, at scale, and cost‑efficiently. Deploy AI where it truly moves the needle."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://minsikpaul92.github.io/aigencore"
+    />
+    <meta property="og:image" content="OGImage.png" />
+    <link rel="icon" href="Logo.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --bg: #fffcf7; /* background */
+        --fg: #005c62; /* text */
+        --muted: #194e52; /* deep accent */
+        --card: #ffffff; /* card */
+        --line: rgba(0, 92, 98, 0.15);
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        background: var(--bg);
+        color: var(--fg);
+        line-height: 1.6;
+        letter-spacing: 0.1px;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        backdrop-filter: saturate(180%) blur(8px);
+        background: color-mix(in oklab, var(--bg) 88%, white);
+        border-bottom: 1px solid var(--line);
+        z-index: 50;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 68px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--fg);
+      }
+      .brand img {
+        height: clamp(45px, 5.6vw, 67px);
+        width: auto;
+        display: block;
+      }
+      .nav a {
+        margin-left: 20px;
+        text-decoration: none;
+        color: var(--fg);
+        opacity: 0.85;
+      }
+      .nav a:hover {
+        opacity: 1;
+      }
+      .nav {
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        padding: 96px 0 72px;
+        border-bottom: 1px solid var(--line);
+        background: radial-gradient(
+          1200px 600px at 80% -10%,
+          rgba(0, 92, 98, 0.08),
+          transparent
+        );
+      }
+      .hero h1 {
+        font-size: clamp(32px, 6vw, 56px);
+        line-height: 1.1;
+        margin: 0 0 18px;
+        letter-spacing: 0.2px;
+      }
+      .hero p {
+        font-size: clamp(16px, 2.2vw, 20px);
+        opacity: 0.9;
+        max-width: 780px;
+      }
+      .cta {
+        margin-top: 28px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        border: 1px solid var(--fg);
+        color: var(--bg);
+        background: var(--fg);
+        padding: 12px 18px;
+        border-radius: 14px;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .btn.alt {
+        background: transparent;
+        color: var(--fg);
+      }
+
+      section {
+        padding: 72px 0;
+        scroll-margin-top: 68px;
+      }
+      h2 {
+        font-size: clamp(24px, 3.5vw, 34px);
+        margin: 0 0 24px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 20px;
+      }
+      .card {
+        grid-column: span 12;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+      @media (min-width: 800px) {
+        .card.span6 {
+          grid-column: span 6;
+        }
+        .card.span4 {
+          grid-column: span 4;
+        }
+      }
+
+      .kicker {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        opacity: 0.75;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", monospace;
+        font-size: 12px;
+        opacity: 0.8;
+      }
+      .list {
+        margin: 0;
+        padding-left: 18px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+      }
+      .footer {
+        padding: 40px 0 80px;
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .muted {
+        opacity: 0.75;
+      }
+      .projects .item {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      .projects .item .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--fg);
+        margin-top: 8px;
+      }
+      .contact-form {
+        display: grid;
+        gap: 12px;
+      }
+      input,
+      textarea {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font: inherit;
+        color: var(--fg);
+      }
+      textarea {
+        min-height: 120px;
+      }
+      .note {
+        font-size: 12px;
+        opacity: 0.7;
+        margin-top: 8px;
+      }
+      .tag {
+        font-size: 12px;
+        padding: 2px 8px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      /* Global link styling */
+      a {
+        color: var(--fg);          /* uses --fg = #005c62 */
+        text-decoration: none;     /* remove underline */
+      }
+      a:hover {
+        opacity: 0.8;              /* subtle hover feedback */
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 2px solid var(--muted);
+        outline-offset: 2px;
+      }
+
+      /* Carousel */
+      .carousel {
+        position: relative;
+        overflow: hidden;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .track {
+        display: flex;
+        gap: 16px;
+        padding: 18px 0;
+        will-change: transform;
+      }
+      .card.app {
+        min-width: 280px;
+        max-width: 280px;
+        flex: 0 0 280px;
+        padding: 14px;
+      }
+      .card.app img {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+      @keyframes scrollX {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .animate {
+        animation: scrollX 30s linear infinite;
+      }
+
+      /* Modal */
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+      }
+      .modal[aria-hidden="false"] {
+        display: flex;
+      }
+      .modal .overlay {
+        position: absolute;
+        inset: 0;
+        background: black;
+        opacity: 0.5;
+      }
+      .modal .dialog {
+        position: relative;
+        background: var(--card);
+        border: 2px solid black;
+        border-radius: 18px;
+        padding: 22px 22px 18px;
+        width: min(520px, calc(100% - 40px));
+        box-shadow: var(--shadow);
+      }
+      .modal .dialog h3 {
+        margin: 0 0 8px;
+        font-size: 20px;
+      }
+      .modal .dialog p {
+        margin: 0 0 16px;
+      }
+      .modal .dialog .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+      .modal .dialog button {
+        border: 1px solid var(--fg);
+        background: var(--fg);
+        color: var(--bg);
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .modal .dialog button.alt {
+        background: transparent;
+        color: var(--fg);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav>
+          <a class="brand" href="#top" aria-label="AIgenCore home">
+            <img src="Logo.svg" alt="AIgenCore logo" />
+          </a>
+          <div class="nav" role="navigation">
+            <a href="#intro">Introduction</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap">
+          <p class="kicker">AI-POWERED STUDIO</p>
+          <h1>
+            We build AI‑powered apps fast, at scale, and cost‑efficiently.
+          </h1>
+          <p>
+            AIgenCore is a lean AI studio that ships rapidly with a small core
+            team and a flexible crew network. Companies work with us to turn
+            concepts into production‑ready apps and games, and to embed
+            practical AI where it delivers measurable impact.
+          </p>
+          <div class="cta">
+            <a class="btn" href="#contact">Start a project</a>
+            <a class="btn alt" href="#projects">See projects</a>
+          </div>
+          <div class="row" style="margin-top: 18px">
+            <span class="tag">Founder: Paul Kim · AI TECH STUDIO LEAD</span>
+            <span class="tag">Toronto · Remote‑friendly</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="intro">
+        <div class="wrap grid">
+          <div class="card span6">
+            <h2>Introduction</h2>
+            <p>
+              We compress the cycle from
+              <b>idea → prototype → user validation</b>. Minimal internal
+              overhead, on‑demand crew, sharp outcomes.
+            </p>
+            <ul class="list">
+              <li>AI‑powered apps & games: rapid prototyping to production</li>
+              <li>Enterprise AI solutions: LLMs, multimodal, and automation</li>
+              <li>Ongoing improvement: metrics‑driven iterations</li>
+            </ul>
+          </div>
+          <div class="card span6" id="services">
+            <h2>Services</h2>
+            <div class="row">
+              <span class="pill">AI App Development</span>
+              <span class="pill">AI Game Prototyping</span>
+              <span class="pill">Enterprise AI Integration</span>
+              <span class="pill">AI Efficiency & Cost Optimization</span>
+              <span class="pill">Agent Automation (RAG/Tools)</span>
+              <span class="pill">Computer Vision · Speech</span>
+              <span class="pill">Data/MLOps · Cloud</span>
+              <span class="pill">ROS Humanoid Personalization</span>
+            </div>
+            <p class="note">
+              No public workshops or education; we deliver end‑to‑end solutions
+              directly to companies.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="wrap grid">
+          <div class="card span6">
+            <h2>About AIgenCore</h2>
+            <p>
+              Small team, large leverage. We remove friction, stay lightweight,
+              and focus on shipping value. Collaboration is crew‑style and
+              modular, outputs are sharp and measurable.
+            </p>
+            <p class="mono">Core Members: 2–3 · Crew: on‑demand</p>
+          </div>
+          <div class="card span6">
+            <h2>About Paul Kim</h2>
+            <p>
+              Started as an army officer, became a top‑performing salesperson,
+              and now an AI‑native developer. Comfortable across
+              <b>JavaScript, C++, Python, SQL</b>, machine learning, and visual
+              programming (VPP). I build fast, learn fast, and operationalize AI
+              for real‑world impact.
+            </p>
+            <div class="row">
+              <span class="tag">JavaScript/TypeScript</span>
+              <span class="tag">C++ · Python</span>
+              <span class="tag">ML · LLMs · Agents</span>
+              <span class="tag">SQL · Data Pipelines</span>
+              <span class="tag">Unity/Unreal</span>
+              <span class="tag">ROS</span>
+              <span class="tag">Cloud · MLOps</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="projects">
+        <div class="wrap">
+          <h2>Projects</h2>
+        </div>
+        <div class="carousel">
+          <div class="track" id="projects-track"></div>
+        </div>
+        <div class="wrap">
+          <p class="note">
+            Auto‑scrolling showcase. Click any card — detail pages are being
+            prepared.
+          </p>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="wrap grid">
+          <div class="card span6">
+            <h2>Contact</h2>
+            <p class="muted">Project inquiries: use the form or email us.</p>
+            <form
+              class="contact-form"
+              action="https://formspree.io/f/mpwjvqpl"
+              method="POST"
+              onsubmit="return hpCheck()"
+            >
+              <input type="text" name="name" placeholder="Your name" required />
+              <input type="email" name="email" placeholder="Email" required />
+              <textarea
+                name="message"
+                placeholder="Tell us about your project"
+                required
+              ></textarea>
+              <!-- Honeypot -->
+              <div
+                style="
+                  position: absolute;
+                  left: -5000px;
+                  top: auto;
+                  width: 1px;
+                  height: 1px;
+                  overflow: hidden;
+                "
+              >
+                <label
+                  >Do not fill this field<input
+                    type="text"
+                    name="website"
+                    tabindex="-1"
+                    autocomplete="off"
+                /></label>
+              </div>
+              <button class="btn" type="submit">Send</button>
+              <p class="note">
+                Or email:
+                <a href="mailto:info.aigencore@gmail.com"
+                  >info.aigencore@gmail.com</a
+                >
+              </p>
+            </form>
+          </div>
+          <div class="card span6">
+            <h2>Links</h2>
+            <ul class="list">
+              <li>
+                <a
+                  href="https://github.com/minsikpaul92"
+                  target="_blank"
+                  rel="noreferrer"
+                  >GitHub</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/minsikpaul92"
+                  target="_blank"
+                  rel="noreferrer"
+                  >LinkedIn</a
+                >
+              </li>
+            </ul>
+            <h2 style="margin-top: 28px">Open Crew & Investors</h2>
+            <p class="muted">
+              We welcome collaborators (design, engineering, growth) and
+              investor conversations for the next phase.
+            </p>
+            <div class="row">
+              <a
+                class="pill"
+                href="mailto:info.aigencore@gmail.com?subject=Crew%20or%20Partner%20Inquiry%20-%20AIgenCore&body=Hi%20AIgenCore%20team%2C%0A%0AI%27m%20interested%20in%20collaborating%20on%20...%0A%0AName%3A%0ARole%2FSkill%3A%0APortfolio%2FGitHub%3A%0A"
+              >
+                Crew/Partner Inquiries
+              </a>
+              <a
+                class="pill"
+                href="mailto:info.aigencore@gmail.com?subject=Investment%20Proposal%20-%20AIgenCore&body=Hi%20AIgenCore%20team%2C%0A%0AI%27d%20like%20to%20discuss%20an%20investment%20opportunity.%0A%0AFund%2FFirm%3A%0ACheck%20size%3A%0AThesis%20notes%3A%0A"
+              >
+                Investment Proposals
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div
+          class="row"
+          style="justify-content: space-between; align-items: center"
+        >
+          <div>© <span id="year"></span> AIgenCore. All rights reserved.</div>
+          <div class="muted mono">
+            Built with vanilla HTML/CSS/JS · Deploy on GitHub Pages
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal -->
+    <div
+      class="modal"
+      id="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="overlay" data-close></div>
+      <div class="dialog">
+        <h3 id="modal-title">Heads up</h3>
+        <p id="modal-message">Detail page coming soon.</p>
+        <div class="actions">
+          <button class="alt" type="button" data-close>Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Honeypot validator
+      function hpCheck() {
+        var trap = document.querySelector('input[name="website"]');
+        return !trap || trap.value === "";
+      }
+
+      // App data (15 entries)
+      const appData = [
+        ["PromptBoard", "Team prompt library with governance"],
+        ["SynthNote", "AI meeting notes with actions"],
+        ["CrewOps AI", "Agentic workflow runner"],
+        ["VisionKit", "On-device vision for QA"],
+        ["EchoChat", "Multimodal customer support"],
+        ["GameSeed", "Procedural level generator"],
+        ["StoryForge", "Narrative AI for games"],
+        ["TaskPilot", "Auto-scheduling assistant"],
+        ["FinScan", "Document to structured data"],
+        ["CodeBuddy", "Inline code explainer"],
+        ["Sketch2App", "Wireframe to prototype"],
+        ["VoiceSheet", "Spreadsheet by voice"],
+        ["RoboTune", "ROS humanoid personalization"],
+        ["Detective", "Content moderation AI"],
+        ["TinyRAG", "Lightweight enterprise RAG"],
+      ];
+
+      // Thumbnail SVG generator: background same as page bg + placeholder text
+      function svgCard() {
+        const bg = (
+          getComputedStyle(document.documentElement).getPropertyValue("--bg") ||
+          "#fffcf7"
+        ).trim();
+
+        const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360'>
+  <rect width='100%' height='100%' fill='${bg}'/>
+  <rect x='20' y='20' width='600' height='320' rx='24' ry='24'
+        fill='${bg}' stroke='black' stroke-width='2'/>
+  <text x='50%' y='52%' text-anchor='middle'
+        font-family='system-ui, -apple-system, Segoe UI'
+        font-size='20' fill='#000' fill-opacity='0.5'>
+    Thumbnail coming soon
+  </text>
+</svg>`;
+        return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+      }
+
+      const projects = appData.map(([title, sub]) => ({
+        title,
+        subtitle: sub,
+        year: 2025,
+        img: svgCard(),
+      }));
+
+      // Modal helpers
+      const modal = document.getElementById("modal");
+      const modalMsg = document.getElementById("modal-message");
+      const focusableSel =
+        'button,[href],input,textarea,select,[tabindex]:not([tabindex="-1"])';
+      let lastFocused = null;
+
+      function openModal(message) {
+        if (message) modalMsg.textContent = message;
+        lastFocused = document.activeElement;
+        modal.setAttribute("aria-hidden", "false");
+        // focus first focusable
+        const first = modal.querySelector(focusableSel);
+        if (first) first.focus();
+        document.addEventListener("keydown", onKey);
+      }
+      function closeModal() {
+        modal.setAttribute("aria-hidden", "true");
+        document.removeEventListener("keydown", onKey);
+        if (lastFocused) lastFocused.focus();
+      }
+      function onKey(e) {
+        if (e.key === "Escape") closeModal();
+        if (e.key === "Tab") {
+          const f = [...modal.querySelectorAll(focusableSel)];
+          if (!f.length) return;
+          const i = f.indexOf(document.activeElement);
+          if (e.shiftKey && i <= 0) {
+            e.preventDefault();
+            f[f.length - 1].focus();
+          } else if (!e.shiftKey && i === f.length - 1) {
+            e.preventDefault();
+            f[0].focus();
+          }
+        }
+      }
+      modal.addEventListener("click", (e) => {
+        if (e.target.hasAttribute("data-close")) closeModal();
+      });
+
+      // Build infinite carousel: duplicate items so width ~200%
+      const track = document.getElementById("projects-track");
+      if (track) {
+        const makeCard = (p) => {
+          const el = document.createElement("div");
+          el.className = "card app";
+          el.innerHTML = `
+          <img alt="${p.title}" src="${p.img}">
+          <div style="margin-top:10px">
+            <b>${p.title}</b>
+            <p class="muted" style="margin:6px 0 0">${p.subtitle}</p>
+          </div>`;
+          // Open modal instead of alert
+          el.addEventListener("click", () =>
+            openModal("Detail page coming soon.")
+          );
+          return el;
+        };
+        const all = [...projects, ...projects];
+        all.forEach((p) => track.appendChild(makeCard(p)));
+        track.classList.add("animate");
+        track.addEventListener(
+          "mouseenter",
+          () => (track.style.animationPlayState = "paused")
+        );
+        track.addEventListener(
+          "mouseleave",
+          () => (track.style.animationPlayState = "running")
+        );
+      }
+
+      // Smooth anchor scroll (only if target exists)
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const id = a.getAttribute("href");
+          if (id.length > 1) {
+            const target = document.querySelector(id);
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+        });
+      });
+
+      // Footer year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // (Optional) GA4 placeholder — add your Measurement ID to enable
+      (function () {
+        const GA_ID = "G-XXXX";
+        if (!GA_ID || GA_ID === "G-XXXX") return;
+        const s = document.createElement("script");
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+        gtag("js", new Date());
+        gtag("config", GA_ID);
+      })();
+    </script>
+  </body>
+</html>
